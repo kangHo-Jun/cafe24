@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제품 정보</title>
+  <style>
+    /* ========================================
+       기본 스타일 및 변수
+    ======================================== */
+    :root {
+      --primary-color: #2c3e50;
+      --accent-color: #3498db;
+      --bg-color: #f8f9fa;
+      --border-color: #dee2e6;
+      --text-color: #333;
+      --text-light: #6c757d;
+      --success-color: #28a745;
+      --warning-color: #e67e22;
+      --row-hover: #e8f4fc;
+      --row-alternate: #f8f9fa;
+      --row-selected: #d5f5e3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    /* ========================================
+       컨테이너
+    ======================================== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    /* ========================================
+       헤더 영역
+    ======================================== */
+    .header {
+      background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+      color: #fff;
+      padding: 24px 30px;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .header .subtitle {
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    /* ========================================
+       검색 및 상태 영역
+    ======================================== */
+    .controls {
+      padding: 20px 30px;
+      background: #fff;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 250px;
+      max-width: 400px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px 12px 44px;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+    }
+
+    .search-box::before {
+      content: "🔍";
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success-color);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    /* ========================================
+       테이블 스타일
+    ======================================== */
+    .table-wrapper {
+      overflow-x: auto;
+      padding: 0 10px 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    thead th {
+      background: var(--primary-color);
+      color: #fff;
+      padding: 14px 16px;
+      text-align: left;
+      font-weight: 600;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+    }
+
+    thead th:first-child {
+      border-radius: 8px 0 0 0;
+    }
+
+    thead th:last-child {
+      border-radius: 0 8px 0 0;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.15s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--row-alternate);
+    }
+
+    tbody tr:hover {
+      background: var(--row-hover);
+    }
+
+    tbody tr.selected {
+      background: var(--row-selected) !important;
+    }
+
+    tbody td {
+      padding: 14px 16px;
+      vertical-align: middle;
+    }
+
+    /* 가격 열 스타일 */
+    tbody td:nth-child(3) {
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    /* ========================================
+       수량 입력 스타일
+    ======================================== */
+    .quantity-input {
+      width: 70px;
+      padding: 8px 10px;
+      border: 2px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .quantity-input:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+    }
+
+    .quantity-input::-webkit-inner-spin-button,
+    .quantity-input::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+
+    /* ========================================
+       견적서 버튼 및 요약 영역
+    ======================================== */
+    .quote-section {
+      padding: 20px 30px;
+      background: linear-gradient(135deg, #fff9e6, #fff3cc);
+      border-top: 2px solid var(--warning-color);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .quote-summary {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .quote-summary-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quote-summary-item .label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-bottom: 2px;
+    }
+
+    .quote-summary-item .value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .quote-btn {
+      background: linear-gradient(135deg, var(--warning-color), #d35400);
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+    }
+
+    .quote-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+    }
+
+    .quote-btn:active {
+      transform: translateY(0);
+    }
+
+    .quote-btn:disabled {
+      background: var(--border-color);
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .clear-btn {
+      background: transparent;
+      color: var(--text-light);
+      border: 2px solid var(--border-color);
+      padding: 12px 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .clear-btn:hover {
+      border-color: var(--text-light);
+      color: var(--text-color);
+    }
+
+    /* ========================================
+       로딩 및 에러 상태
+    ======================================== */
+    .loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      color: var(--text-light);
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border-color);
+      border-top-color: var(--accent-color);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 16px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .error {
+      background: #fff5f5;
+      color: #c0392b;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px;
+      text-align: center;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-light);
+    }
+
+    /* ========================================
+       스켈레톤 UI (V2)
+    ======================================== */
+    .skeleton-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .skeleton-row {
+      height: 52px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .skeleton-cell {
+      padding: 14px 16px;
+    }
+
+    .skeleton-bar {
+      height: 18px;
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: skeleton-loading 1.5s infinite;
+      border-radius: 4px;
+    }
+
+    @keyframes skeleton-loading {
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
+    }
+
+    /* ========================================
+       푸터
+    ======================================== */
+    .footer {
+      padding: 16px 30px;
+      background: var(--bg-color);
+      border-top: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      color: var(--text-light);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ========================================
+       모달 스타일
+    ======================================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+      color: #fff;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .modal-header h2 {
+      font-size: 1.3rem;
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-body table {
+      margin-bottom: 20px;
+    }
+
+    .modal-body table thead th {
+      background: var(--bg-color);
+      color: var(--text-color);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: var(--text-color);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-color);
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      background: var(--bg-color);
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .modal-footer .btn-cancel {
+      background: transparent;
+      border: 2px solid var(--border-color);
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .modal-footer .btn-submit {
+      background: var(--success-color);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* ========================================
+       반응형
+    ======================================== */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+
+      .header {
+        padding: 20px;
+      }
+
+      .header h1 {
+        font-size: 1.25rem;
+      }
+
+      .controls {
+        padding: 15px 20px;
+      }
+
+      .search-box {
+        max-width: 100%;
+      }
+
+      thead th,
+      tbody td {
+        padding: 12px;
+        font-size: 0.9rem;
+      }
+
+      .footer {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .quote-section {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .quote-summary {
+        justify-content: center;
+      }
+
+      .quantity-input {
+        width: 60px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- 헤더 -->
+    <div class="header">
+      <h1>📦 제품 정보</h1>
+      <p class="subtitle">실시간 재고 및 가격 정보 | 수량을 입력하고 견적을 요청하세요</p>
+    </div>
+
+    <!-- 검색 및 상태 -->
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="제품명, 규격 등으로 검색...">
+      </div>
+      <div class="status">
+        <span class="status-dot"></span>
+        <span id="lastUpdate">업데이트 중...</span>
+      </div>
+    </div>
+
+    <!-- 테이블 영역 -->
+    <div class="table-wrapper">
+      <div id="tableContainer">
+        <!-- 초기 스켈레톤 UI 제공 -->
+        <div id="loadingState">
+          <table class="skeleton-table">
+            <thead>
+              <tr style="background: #eee; height: 48px;">
+                <th style="width: 25%;">
+                  <div class="skeleton-bar"></div>
+                </th>
+                <th style="width: 25%;">
+                  <div class="skeleton-bar"></div>
+                </th>
+                <th style="width: 25%;">
+                  <div class="skeleton-bar"></div>
+                </th>
+                <th style="width: 25%;">
+                  <div class="skeleton-bar"></div>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="skeleton-row">
+                <td colspan="4">
+                  <div class="skeleton-bar"></div>
+                </td>
+              </tr>
+              <tr class="skeleton-row">
+                <td colspan="4">
+                  <div class="skeleton-bar" style="width: 80%;"></div>
+                </td>
+              </tr>
+              <tr class="skeleton-row">
+                <td colspan="4">
+                  <div class="skeleton-bar" style="width: 90%;"></div>
+                </td>
+              </tr>
+              <tr class="skeleton-row">
+                <td colspan="4">
+                  <div class="skeleton-bar" style="width: 70%;"></div>
+                </td>
+              </tr>
+              <tr class="skeleton-row">
+                <td colspan="4">
+                  <div class="skeleton-bar" style="width: 85%;"></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="text-align: center; color: var(--text-light); margin-top: 20px;">정보를 빠르게 가져오고 있습니다...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 견적 요약 및 버튼 -->
+    <div class="quote-section">
+      <div class="quote-summary">
+        <div class="quote-summary-item">
+          <span class="label">선택 품목</span>
+          <span class="value" id="selectedCount">0개</span>
+        </div>
+        <div class="quote-summary-item">
+          <span class="label">총 수량</span>
+          <span class="value" id="totalQuantity">0개</span>
+        </div>
+        <div class="quote-summary-item">
+          <span class="label">예상 금액</span>
+          <span class="value" id="totalAmount">0원</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button class="clear-btn" onclick="clearAllQuantities()">초기화</button>
+        <button class="quote-btn" id="quoteBtn" onclick="openQuoteModal()" disabled>
+          📝 견적서 받기
+        </button>
+      </div>
+    </div>
+
+    <!-- 푸터 -->
+    <div class="footer">
+      <span id="rowCount">총 0개 항목</span>
+      <span>10초마다 자동 갱신</span>
+    </div>
+  </div>
+
+  <!-- 견적 요청 모달 -->
+  <div class="modal-overlay" id="quoteModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>📋 견적서 요청</h2>
+      </div>
+      <div class="modal-body">
+        <!-- 선택된 상품 목록 -->
+        <h3 style="margin-bottom: 12px; font-size: 1rem;">선택한 상품</h3>
+        <div id="quoteItemsList"></div>
+
+        <!-- 고객 정보 폼 -->
+        <h3 style="margin: 20px 0 12px; font-size: 1rem;">고객 정보</h3>
+        <div class="form-group">
+          <label for="customerName">이름 / 회사명 *</label>
+          <input type="text" id="customerName" placeholder="홍길동 / ABC 주식회사">
+        </div>
+        <div class="form-group">
+          <label for="customerEmail">이메일 *</label>
+          <input type="email" id="customerEmail" placeholder="example@email.com">
+        </div>
+        <div class="form-group">
+          <label for="customerPhone">연락처 *</label>
+          <input type="tel" id="customerPhone" placeholder="010-1234-5678">
+        </div>
+        <div class="form-group">
+          <label for="customerMessage">추가 요청사항</label>
+          <textarea id="customerMessage" rows="3" placeholder="납기일, 배송지 등 추가 요청사항을 입력해주세요."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeQuoteModal()">취소</button>
+        <button class="btn-submit" onclick="submitQuote()">견적 요청하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========================================
+    // Google Apps Script 웹앱 URL
+    // ========================================
+    const API_URL = "https://script.google.com/macros/s/AKfycbxn4ZXHTbis-M1nZKVtIzqQSri-Z7d5tKjMoGHZY4_c4XrQyfExdrwrAi3vWcgCTlI7iQ/exec";
+
+    // V2 최적화 설정
+    const CACHE_KEY = "shopping_mall_data_v2";
+    const CACHE_DURATION = 6 * 60 * 60 * 1000; // 6시간 (밀리초)
+    const REFRESH_INTERVAL = 10000; // 10초 (자동 갱신용)
+
+    // 상태 변수
+    let allData = [];
+    let headers = [];
+    let quantities = {}; // 각 행별 수량 저장 (인덱스: 수량)
+    let lastFetchedTime = 0;
+
+    // ========================================
+    // 데이터 가져오기 (V2: Stale-While-Revalidate 반영)
+    // ========================================
+    async function fetchData(isBackground = false) {
+      const now = Date.now();
+
+      // 6시간 이내라면 호출 스킵 (단, 완전 초기화 상태거나 강제 호출인 경우는 제외)
+      if (allData.length > 0 && (now - lastFetchedTime < CACHE_DURATION) && !isBackground) {
+        console.log("6시간 이내 데이터가 있어 캐시를 유지합니다.");
+        return;
+      }
+
+      try {
+        const response = await fetch(API_URL);
+        const result = await response.json();
+
+        if (!result.success) {
+          throw new Error(result.error || "데이터를 가져올 수 없습니다.");
+        }
+
+        headers = result.headers;
+        allData = result.data;
+        lastFetchedTime = now;
+
+        // 캐시 저장
+        saveToCache(headers, allData, now);
+
+        renderTable(allData);
+        updateStatus(result.timestamp);
+
+      } catch (error) {
+        console.error("Fetch 오류:", error);
+        // 캐시된 데이터가 있다면 에러 메시지 대신 기존 데이터 유지
+        if (allData.length === 0) {
+          showError(error.message);
+        }
+      }
+    }
+
+    // 캐시 저장 함수
+    function saveToCache(headers, data, timestamp) {
+      const cacheData = { headers, data, timestamp };
+      localStorage.setItem(CACHE_KEY, JSON.stringify(cacheData));
+    }
+
+    // 캐시 로드 함수
+    function loadFromCache() {
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (!cached) return false;
+
+      try {
+        const { headers: cHeaders, data: cData, timestamp: cTimestamp } = JSON.parse(cached);
+        headers = cHeaders;
+        allData = cData;
+        lastFetchedTime = cTimestamp;
+
+        renderTable(allData);
+        updateStatus(cTimestamp);
+        return true;
+      } catch (e) {
+        console.error("캐시 로딩 실패:", e);
+        return false;
+      }
+    }
+
+    // ========================================
+    // 테이블 렌더링 (수량 입력 열 포함)
+    // ========================================
+    function renderTable(data) {
+      const container = document.getElementById("tableContainer");
+
+      if (data.length === 0) {
+        container.innerHTML = `
+          <div class="no-results">
+            <p>😕 표시할 데이터가 없습니다.</p>
+          </div>
+        `;
+        document.getElementById("rowCount").textContent = "총 0개 항목";
+        return;
+      }
+
+      let html = `
+        <table>
+          <thead>
+            <tr>
+              ${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}
+              <th style="text-align: center;">수량</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      data.forEach((row, rowIndex) => {
+        const qty = quantities[rowIndex] || 0;
+        const isSelected = qty > 0;
+        html += `<tr class="${isSelected ? 'selected' : ''}" data-row="${rowIndex}">`;
+        row.forEach((cell, colIndex) => {
+          let cellValue = cell !== null && cell !== undefined ? cell : "";
+          // 가격 열(3번째)은 숫자 포맷팅
+          if (colIndex === 2 && typeof cell === "number") {
+            cellValue = cell.toLocaleString("ko-KR") + "원";
+          }
+          html += `<td>${escapeHtml(String(cellValue))}</td>`;
+        });
+        // 수량 입력 열 추가
+        html += `
+          <td style="text-align: center;">
+            <input type="number" 
+                   class="quantity-input" 
+                   min="0" 
+                   value="${qty}"
+                   data-row="${rowIndex}"
+                   onchange="updateQuantity(${rowIndex}, this.value)"
+                   onclick="event.stopPropagation()">
+          </td>
+        `;
+        html += "</tr>";
+      });
+
+      html += "</tbody></table>";
+      container.innerHTML = html;
+
+      document.getElementById("rowCount").textContent = `총 ${data.length}개 항목`;
+
+      // 요약 업데이트
+      updateQuoteSummary();
+    }
+
+    // ========================================
+    // 수량 관리
+    // ========================================
+    function updateQuantity(rowIndex, value) {
+      const qty = parseInt(value) || 0;
+
+      if (qty > 0) {
+        quantities[rowIndex] = qty;
+      } else {
+        delete quantities[rowIndex];
+      }
+
+      // 행 선택 표시 업데이트
+      const row = document.querySelector(`tr[data-row="${rowIndex}"]`);
+      if (row) {
+        if (qty > 0) {
+          row.classList.add('selected');
+        } else {
+          row.classList.remove('selected');
+        }
+      }
+
+      updateQuoteSummary();
+    }
+
+    function clearAllQuantities() {
+      quantities = {};
+      // 모든 수량 입력 필드 초기화
+      document.querySelectorAll('.quantity-input').forEach(input => {
+        input.value = 0;
+      });
+      // 모든 선택 해제
+      document.querySelectorAll('tr.selected').forEach(row => {
+        row.classList.remove('selected');
+      });
+      updateQuoteSummary();
+    }
+
+    function updateQuoteSummary() {
+      const selectedItems = Object.keys(quantities).length;
+      const totalQty = Object.values(quantities).reduce((sum, qty) => sum + qty, 0);
+
+      // 총 금액 계산 (가격 열이 3번째(index 2)라고 가정)
+      let totalAmt = 0;
+      for (const [rowIndex, qty] of Object.entries(quantities)) {
+        const row = allData[parseInt(rowIndex)];
+        if (row && row[2] && typeof row[2] === 'number') {
+          totalAmt += row[2] * qty;
+        }
+      }
+
+      document.getElementById('selectedCount').textContent = `${selectedItems}개`;
+      document.getElementById('totalQuantity').textContent = `${totalQty}개`;
+      document.getElementById('totalAmount').textContent = totalAmt.toLocaleString('ko-KR') + '원';
+
+      // 견적 버튼 활성화/비활성화
+      const quoteBtn = document.getElementById('quoteBtn');
+      quoteBtn.disabled = selectedItems === 0;
+    }
+
+    // ========================================
+    // 견적 모달
+    // ========================================
+    function openQuoteModal() {
+      if (Object.keys(quantities).length === 0) {
+        alert('수량을 입력한 제품이 없습니다.');
+        return;
+      }
+
+      // 선택된 상품 목록 생성
+      let itemsHtml = '<table style="width: 100%; margin-bottom: 16px; font-size: 0.9rem;"><thead><tr>';
+      itemsHtml += '<th style="padding: 8px;">제품명</th>';
+      itemsHtml += '<th style="padding: 8px; text-align: right;">단가</th>';
+      itemsHtml += '<th style="padding: 8px; text-align: center;">수량</th>';
+      itemsHtml += '<th style="padding: 8px; text-align: right;">금액</th>';
+      itemsHtml += '</tr></thead><tbody>';
+
+      let grandTotal = 0;
+      for (const [rowIndex, qty] of Object.entries(quantities)) {
+        const row = allData[parseInt(rowIndex)];
+        if (row) {
+          const name = row[0] || '-';
+          const price = row[2] || 0;
+          const subtotal = price * qty;
+          grandTotal += subtotal;
+
+          itemsHtml += '<tr>';
+          itemsHtml += `<td style="padding: 8px;">${escapeHtml(String(name))}</td>`;
+          itemsHtml += `<td style="padding: 8px; text-align: right;">${typeof price === 'number' ? price.toLocaleString('ko-KR') : price}원</td>`;
+          itemsHtml += `<td style="padding: 8px; text-align: center;">${qty}</td>`;
+          itemsHtml += `<td style="padding: 8px; text-align: right;">${subtotal.toLocaleString('ko-KR')}원</td>`;
+          itemsHtml += '</tr>';
+        }
+      }
+
+      itemsHtml += `<tr style="font-weight: bold; border-top: 2px solid #333;">`;
+      itemsHtml += `<td colspan="3" style="padding: 10px; text-align: right;">합계</td>`;
+      itemsHtml += `<td style="padding: 10px; text-align: right;">${grandTotal.toLocaleString('ko-KR')}원</td>`;
+      itemsHtml += '</tr></tbody></table>';
+
+      document.getElementById('quoteItemsList').innerHTML = itemsHtml;
+      document.getElementById('quoteModal').classList.add('active');
+    }
+
+    function closeQuoteModal() {
+      document.getElementById('quoteModal').classList.remove('active');
+    }
+
+    function submitQuote() {
+      const name = document.getElementById('customerName').value.trim();
+      const email = document.getElementById('customerEmail').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const message = document.getElementById('customerMessage').value.trim();
+
+      // 유효성 검사
+      if (!name) {
+        alert('이름 / 회사명을 입력해주세요.');
+        return;
+      }
+      if (!email) {
+        alert('이메일을 입력해주세요.');
+        return;
+      }
+      if (!phone) {
+        alert('연락처를 입력해주세요.');
+        return;
+      }
+
+      // 견적 데이터 수집
+      const quoteItems = [];
+      for (const [rowIndex, qty] of Object.entries(quantities)) {
+        const row = allData[parseInt(rowIndex)];
+        if (row) {
+          quoteItems.push({
+            name: row[0] || '-',
+            spec: row[1] || '-',
+            price: row[2] || 0,
+            quantity: qty,
+            subtotal: (row[2] || 0) * qty
+          });
+        }
+      }
+
+      const quoteData = {
+        customer: { name, email, phone, message },
+        items: quoteItems,
+        totalAmount: quoteItems.reduce((sum, item) => sum + item.subtotal, 0),
+        requestDate: new Date().toISOString()
+      };
+
+      // 콘솔에 견적 데이터 출력 (실제 구현 시 서버로 전송)
+      console.log('견적 요청 데이터:', quoteData);
+
+      // 이메일로 전송하는 시뮬레이션
+      // 실제로는 Google Apps Script나 백엔드로 전송
+      alert(`견적 요청이 접수되었습니다!\n\n담당자가 ${email}로 견적서를 보내드립니다.\n\n선택 품목: ${quoteItems.length}개\n총 금액: ${quoteData.totalAmount.toLocaleString('ko-KR')}원`);
+
+      // 모달 닫기 및 초기화
+      closeQuoteModal();
+      clearAllQuantities();
+
+      // 폼 초기화
+      document.getElementById('customerName').value = '';
+      document.getElementById('customerEmail').value = '';
+      document.getElementById('customerPhone').value = '';
+      document.getElementById('customerMessage').value = '';
+    }
+
+    // ========================================
+    // 검색 필터
+    // ========================================
+    function filterData(keyword) {
+      if (!keyword.trim()) {
+        renderTable(allData);
+        return;
+      }
+
+      const lowerKeyword = keyword.toLowerCase();
+      const filtered = allData.filter(row =>
+        row.some(cell =>
+          String(cell).toLowerCase().includes(lowerKeyword)
+        )
+      );
+
+      renderTable(filtered);
+    }
+
+    // ========================================
+    // 유틸리티 함수
+    // ========================================
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function updateStatus(timestamp) {
+      const date = new Date(timestamp);
+      const timeStr = date.toLocaleTimeString("ko-KR", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      document.getElementById("lastUpdate").textContent = `마지막 업데이트: ${timeStr}`;
+    }
+
+    function showError(message) {
+      document.getElementById("tableContainer").innerHTML = `
+        <div class="error">
+          <p>⚠️ 오류 발생: ${escapeHtml(message)}</p>
+          <p style="margin-top: 10px; font-size: 0.85rem;">잠시 후 다시 시도합니다...</p>
+        </div>
+      `;
+    }
+
+    // ========================================
+    // 이벤트 리스너 및 초기화
+    // ========================================
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      filterData(e.target.value);
+    });
+
+    // 모달 외부 클릭 시 닫기
+    document.getElementById('quoteModal').addEventListener('click', (e) => {
+      if (e.target.classList.contains('modal-overlay')) {
+        closeQuoteModal();
+      }
+    });
+
+    // ESC 키로 모달 닫기
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeQuoteModal();
+      }
+    });
+
+    // ========================================
+    // 초기화 (V2: 캐시 먼저 로드)
+    // ========================================
+    (async function init() {
+      // 1. 캐시 시도
+      const hasCache = loadFromCache();
+
+      // 2. 캐시가 없으면 즉시 fetch, 있으면 백그라운드 체크
+      if (!hasCache) {
+        await fetchData();
+      } else {
+        // 캐시가 있어도 6시간 지났으면 백그라운드 갱신
+        if (Date.now() - lastFetchedTime > CACHE_DURATION) {
+          fetchData(true);
+        }
+      }
+
+      // 자동 갱신 타이머 시작 (필요 시)
+      // setInterval(() => fetchData(true), REFRESH_INTERVAL);
+    })();
+  </script>
+</body>
+
+</html>

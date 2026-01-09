@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대산목재 - 대한민국 No.1 건축목재 전문 공급업체</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="header-links">
+                        <a href="#login">로그인</a>
+                        <a href="#signup">회원가입</a>
+                        <a href="#mypage">마이페이지</a>
+                    </div>
+                    <div class="header-contact">
+                        <span>고객센터: <strong>1588-0000</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-main">
+            <div class="container">
+                <div class="header-main-content">
+                    <div class="logo">
+                        <h1>대산목재</h1>
+                    </div>
+                    
+                    <div class="search-bar">
+                        <input type="text" placeholder="찾으시는 제품을 검색하세요">
+                        <button type="submit">검색</button>
+                    </div>
+                    
+                    <div class="header-actions">
+                        <a href="#cart" class="cart-btn">
+                            <span class="icon">🛒</span>
+                            <span>장바구니</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="nav">
+            <div class="container">
+                <ul class="nav-menu">
+                    <li><a href="#category">전체 카테고리</a></li>
+                    <li><a href="#plywood">합판/MDF</a></li>
+                    <li><a href="#lumber">원목/각재</a></li>
+                    <li><a href="#gypsum">석고보드</a></li>
+                    <li><a href="#insulation">단열재</a></li>
+                    <li><a href="#deck">데크재</a></li>
+                    <li><a href="#molding">몰딩</a></li>
+                    <li><a href="#best">베스트</a></li>
+                    <li><a href="#sale">할인특가</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 메인 배너 -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h2 class="hero-title">대한민국 No.1 건축목재 전문 공급업체</h2>
+            <p class="hero-subtitle">30년 전통의 신뢰, 5000개 이상의 프리미엄 목재 제품</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary">제품 둘러보기</a>
+                <a href="#quote" class="btn btn-secondary">견적 문의</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 제품 카테고리 (가로 스크롤) -->
+    <section class="category-section">
+        <div class="container">
+            <h2 class="section-title">제품 카테고리</h2>
+            <div class="category-scroll-wrapper">
+                <button class="scroll-btn scroll-left">‹</button>
+                <div class="category-scroll">
+                    <div class="category-card">
+                        <div class="category-image">
+                            <div class="placeholder-image" style="background: linear-gradient(135deg, #d4a574 0%, #8b6f47 100%);">합판</div>
+                        </div>
+                        <h3>합판/MDF</h3>
+                        <p>1,200개 제품</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-image">
+                            <div class="placeholder-image" style="background: linear-gradient(135deg, #c19a6b 0%, #8b7355 100%);">원목</div>
+                        </div>
+                        <h3>원목/각재</h3>
+                        <p>850개 제품</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-image">
+                            <div class="placeholder-image" style="background: linear-gradient(135deg, #e8e8e8 0%, #c0c0c0 100%);">석고</div>
+                        </div>
+                        <h3>석고보드</h3>
+                        <p>320개 제품</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-image">
+                            <div class="placeholder-image" style="background: linear-gradient(135deg, #ffd700 0%, #ffb347 100%);">단열</div>
+                        </div>
+                        <h3>단열재</h3>
+                        <p>450개 제품</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-image">
+                            <div class="placeholder-image" style="background: linear-gradient(135deg, #8b4513 0%, #654321 100%);">데크</div>
+                        </div>
+                        <h3>데크재</h3>
+                        <p>280개 제품</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-image">
+                            <div class="placeholder-image" style="background: linear-gradient(135deg, #daa520 0%, #b8860b 100%);">몰딩</div>
+                        </div>
+                        <h3>몰딩</h3>
+                        <p>520개 제품</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-image">
+                            <div class="placeholder-image" style="background: linear-gradient(135deg, #a0826d 0%, #7d6b5d 100%);">기타</div>
+                        </div>
+                        <h3>기타 자재</h3>
+                        <p>680개 제품</p>
+                    </div>
+                </div>
+                <button class="scroll-btn scroll-right">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 베스트 상품 -->
+    <section class="best-products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">베스트 상품</h2>
+                <a href="#all-best" class="view-all">전체보기 ›</a>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-badge">BEST</div>
+                    <div class="product-image">
+                        <div class="placeholder-image" style="background: linear-gradient(135deg, #d4a574 0%, #8b6f47 100%);">합판</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">일반합판(수입산) 3*6 910x1820mm</h3>
+                        <p class="product-spec">두께: 18mm</p>
+                        <div class="product-price">
+                            <span class="price">25,000원</span>
+                        </div>
+                        <button class="btn-cart">장바구니</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-badge">BEST</div>
+                    <div class="product-image">
+                        <div class="placeholder-image" style="background: linear-gradient(135deg, #c19a6b 0%, #8b7355 100%);">원목</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">SPF 각재 38x89x3600mm</h3>
+                        <p class="product-spec">등급: 1등급</p>
+                        <div class="product-price">
+                            <span class="price">8,500원</span>
+                        </div>
+                        <button class="btn-cart">장바구니</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-badge">BEST</div>
+                    <div class="product-image">
+                        <div class="placeholder-image" style="background: linear-gradient(135deg, #e8e8e8 0%, #c0c0c0 100%);">석고</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">석고보드 1200x2400x12.5mm</h3>
+                        <p class="product-spec">방화 1급</p>
+                        <div class="product-price">
+                            <span class="price">6,800원</span>
+                        </div>
+                        <button class="btn-cart">장바구니</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-badge">BEST</div>
+                    <div class="product-image">
+                        <div class="placeholder-image" style="background: linear-gradient(135deg, #8b4513 0%, #654321 100%);">데크</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">방부목 데크재 90x90x3000mm</h3>
+                        <p class="product-spec">ACQ 처리</p>
+                        <div class="product-price">
+                            <span class="price">18,000원</span>
+                        </div>
+                        <button class="btn-cart">장바구니</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 할인/프로모션 -->
+    <section class="promotion-section">
+        <div class="container">
+            <div class="promotion-banner">
+                <div class="promotion-content">
+                    <span class="promotion-badge">🔥 특가 할인</span>
+                    <h2>이번 주 특별 할인</h2>
+                    <p>최대 30% 할인된 가격으로 만나보세요</p>
+                </div>
+            </div>
+            <div class="product-grid-3">
+                <div class="product-card">
+                    <div class="product-badge sale">30% OFF</div>
+                    <div class="product-image">
+                        <div class="placeholder-image" style="background: linear-gradient(135deg, #d4a574 0%, #8b6f47 100%);">MDF</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">MDF 보드 1220x2440x18mm</h3>
+                        <div class="product-price">
+                            <span class="price-original">35,000원</span>
+                            <span class="price">24,500원</span>
+                        </div>
+                        <button class="btn-cart">장바구니</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-badge sale">25% OFF</div>
+                    <div class="product-image">
+                        <div class="placeholder-image" style="background: linear-gradient(135deg, #ffd700 0%, #ffb347 100%);">단열</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">글라스울 단열재 50mm</h3>
+                        <div class="product-price">
+                            <span class="price-original">12,000원</span>
+                            <span class="price">9,000원</span>
+                        </div>
+                        <button class="btn-cart">장바구니</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-badge sale">20% OFF</div>
+                    <div class="product-image">
+                        <div class="placeholder-image" style="background: linear-gradient(135deg, #daa520 0%, #b8860b 100%);">몰딩</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">원목 몰딩 2400mm</h3>
+                        <div class="product-price">
+                            <span class="price-original">15,000원</span>
+                            <span class="price">12,000원</span>
+                        </div>
+                        <button class="btn-cart">장바구니</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 고객 리뷰 -->
+    <section class="review-section">
+        <div class="container">
+            <h2 class="section-title">고객 후기</h2>
+            <div class="review-grid">
+                <div class="review-card">
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"품질이 정말 좋고 배송도 빨라요. 건축 현장에서 항상 이용합니다."</p>
+                    <div class="review-author">
+                        <strong>김**</strong>
+                        <span>합판/MDF 구매</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"가격 대비 품질이 우수하고 직원분들이 친절하게 상담해주셨어요."</p>
+                    <div class="review-author">
+                        <strong>이**</strong>
+                        <span>원목/각재 구매</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"30년 전통답게 믿을 수 있는 품질입니다. 재구매 의사 100%!"</p>
+                    <div class="review-author">
+                        <strong>박**</strong>
+                        <span>데크재 구매</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 회사 소개 -->
+    <section class="company-section">
+        <div class="container">
+            <div class="company-content">
+                <div class="company-image">
+                    <div class="placeholder-image large" style="background: linear-gradient(135deg, #1e3a5f 0%, #2c5aa0 100%);">
+                        <span style="color: white; font-size: 24px;">대산목재</span>
+                    </div>
+                </div>
+                <div class="company-text">
+                    <h2>30년 전통의 목재 전문 기업</h2>
+                    <p>대산목재는 1994년 설립 이래 30년간 대한민국 건축 산업과 함께 성장해왔습니다.</p>
+                    <ul class="company-features">
+                        <li>✓ 5,000개 이상의 프리미엄 목재 제품</li>
+                        <li>✓ 전국 당일 배송 시스템</li>
+                        <li>✓ 전문 상담 및 맞춤 견적 서비스</li>
+                        <li>✓ ISO 9001 품질 인증</li>
+                    </ul>
+                    <a href="#about" class="btn btn-outline">회사 소개 더보기</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 서비스 안내 -->
+    <section class="service-section">
+        <div class="container">
+            <h2 class="section-title">대산목재 서비스</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">🚚</div>
+                    <h3>빠른 배송</h3>
+                    <p>전국 당일 배송<br>오전 주문 시 당일 출고</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💬</div>
+                    <h3>전문 상담</h3>
+                    <p>목재 전문가의 1:1 상담<br>최적의 제품 추천</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3>견적 서비스</h3>
+                    <p>대량 구매 특별 할인<br>맞춤 견적 제공</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>대산목재</h3>
+                    <p>대한민국 No.1 건축목재 전문 공급업체</p>
+                </div>
+                <div class="footer-section">
+                    <h4>고객센터</h4>
+                    <p><strong>1588-0000</strong></p>
+                    <p>평일 09:00 - 18:00<br>토요일 09:00 - 15:00</p>
+                </div>
+                <div class="footer-section">
+                    <h4>회사정보</h4>
+                    <ul>
+                        <li><a href="#about">회사소개</a></li>
+                        <li><a href="#location">찾아오시는길</a></li>
+                        <li><a href="#terms">이용약관</a></li>
+                        <li><a href="#privacy">개인정보처리방침</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>고객지원</h4>
+                    <ul>
+                        <li><a href="#faq">자주 묻는 질문</a></li>
+                        <li><a href="#notice">공지사항</a></li>
+                        <li><a href="#contact">문의하기</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 대산목재. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

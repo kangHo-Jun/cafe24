@@ -1,0 +1,6 @@
+[00:00:14.350] Server  ERROR   Error: Cannot find module '/Users/zart/Documents/Antigravity/카페24/cafe24-web-catalog/.next/dev/server/middleware-manifest.json'
+Require stack:
+- /Users/zart/Documents/Antigravity/카페24/cafe24-web-catalog/node_modules/next/dist/server/next-server.js
+- /Users/zart/Documents/Antigravity/카페24/cafe24-web-catalog/node_modules/next/dist/server/dev/next-dev-server.js
+- /Users/zart/Documents/Antigravity/카페24/cafe24-web-catalog/node_modules/next/dist/server/next.js
+- /Users/zart/Documents/Antigravity/카페24/cafe24-web-catalog/node_modules/next/dist/server/lib/start-server.js
